@@ -1,0 +1,26 @@
+#!/bin/bash
+# Usage: ./logi-kvm status | switch | log | restart | hide-statusbar-icon | show-statusbar-icon
+LOG="$HOME/Library/Logs/logi-kvm.log"
+JOB="gui/$(id -u)/local.logi-kvm"
+VISUALS=local.logi-kvm.visuals
+case "${1:-}" in
+  status)
+    # Until permission is granted the app isn't listening for signals, so just show the log.
+    if tail -1 "$LOG" | grep -q "Waiting for permission"; then tail -1 "$LOG"; exit 1; fi
+    n=$(wc -l < "$LOG"); launchctl kill USR2 "$JOB" && sleep 3 && tail -n +$((n + 1)) "$LOG" ;;
+  switch)
+    if tail -1 "$LOG" | grep -q "Waiting for permission"; then tail -1 "$LOG"; exit 1; fi
+    launchctl kill USR1 "$JOB" ;;
+  log) tail -n 40 "$LOG" ;;
+  restart)
+    for job in "$JOB" "gui/$(id -u)/$VISUALS"; do
+      launchctl kickstart -k "$job" || { echo "Could not restart ${job##*/}. Run ./install.sh first."; exit 1; }
+    done
+    echo "Restarted." ;;
+  # The visuals app checks this setting every 2 seconds.
+  hide-statusbar-icon|hide-status-bar-icon)
+    defaults write "$VISUALS" hideIcon -bool true && echo "Menu bar icon hidden. The switch animations still show." ;;
+  show-statusbar-icon|show-status-bar-icon)
+    defaults write "$VISUALS" hideIcon -bool false && echo "Menu bar icon shown." ;;
+  *) sed -n 2p "$0"; exit 1 ;;
+esac
