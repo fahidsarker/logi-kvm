@@ -18,7 +18,7 @@ Logitech's Easy-Switch moves one device at a time: a button under the mouse, the
 - Two Macs running macOS 12 or later, Apple silicon or Intel
 - A Logitech mouse and keyboard with Easy-Switch, connected over **Bluetooth**. USB receivers (Logi Bolt, Unifying) are not supported.
 - Apple's command line tools, to build the app
-- [Logi Options+](https://www.logitech.com/software/logi-options-plus.html), if you want to switch with a mouse button (recommended)
+- [Logi Options+](https://www.logitech.com/en-us/software/logi-options-plus), if you want to switch with a mouse button (recommended). Current versions may need a newer macOS than logi-kvm does. You can also [use a button without it](#without-options).
 
 Tested with the MX Master 3S and MX Keys for Mac. Other Easy-Switch devices that connect over Bluetooth may work too.
 
